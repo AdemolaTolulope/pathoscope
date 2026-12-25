@@ -11,7 +11,7 @@ const records = [
   { type: 'GENE · HUMAN', title: 'PRKN', detail: 'UniProt O60260 · E3 ubiquitin-protein ligase', path: '/molecular', source: SOURCE_URLS.prkn },
   { type: 'PATHWAY · HUMAN', title: 'PINK1–PRKN mediated mitophagy', detail: 'Reactome R-HSA-5205685', path: '/pathways', source: SOURCE_URLS.reactomeMitophagy },
   { type: 'DISEASE CONTEXT', title: 'Parkinson disease', detail: 'Initial case-study scope · causality not inferred', path: '/disease', source: SOURCE_URLS.pink1 },
-  { type: 'RESEARCH AREA', title: 'Environmental exposures', detail: 'Source integration not yet connected', path: '/environment', source: SOURCE_URLS.pubchem },
+  { type: 'RESEARCH AREA', title: 'Environmental exposures', detail: 'PubMed literature · PubChem / ChEMBL identity', path: '/environment', source: SOURCE_URLS.pubchem },
 ]
 
 export function NotificationDrawer() {
