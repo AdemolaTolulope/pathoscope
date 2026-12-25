@@ -233,6 +233,14 @@ These are enforced in code, not just in copy:
 
 ---
 
+## 👤 Author
+
+**Ademola Emmanuel Tolulope** — [@AdemolaTolulope](https://github.com/AdemolaTolulope)
+
+Designed and built this research workstation: the ten workspaces, the FastAPI source gateway, and the provenance rules that keep every claim traceable to a record.
+
+---
+
 ## 🤝 Contributing
 
 1. Fork, branch from `main`, and keep changes scoped to one workspace or one endpoint.
@@ -253,5 +261,5 @@ Bug reports are most useful with the endpoint, the query, and the `retrieved_at`
 Built on public science infrastructure: [UniProt](https://www.uniprot.org/), [Reactome](https://reactome.org/), [STRING](https://string-db.org/), [NCBI](https://www.ncbi.nlm.nih.gov/) (Gene, PubMed, PubChem), [ChEMBL](https://www.ebi.ac.uk/chembl/), [RCSB PDB](https://www.rcsb.org/), [AlphaFold DB](https://alphafold.ebi.ac.uk/), [MONDO](https://www.ebi.ac.uk/ols4/ontologies/mondo) and the [EBI Ontology Lookup Service](https://www.ebi.ac.uk/ols4/). Interface built with [React](https://react.dev), [Vite](https://vite.dev), [Tailwind CSS](https://tailwindcss.com), [Recharts](https://recharts.org), [3Dmol.js](https://3dmol.org) and [FastAPI](https://fastapi.tiangolo.com).
 
 <div align="center">
-<sub><b>PATHOSCOPE</b> · exposure · mechanism · disease · every claim sourced</sub>
+<sub><b>PATHOSCOPE</b> · exposure · mechanism · disease · every claim sourced<br/>Built by <a href="https://github.com/AdemolaTolulope">Ademola Emmanuel Tolulope</a></sub>
 </div>

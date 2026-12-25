@@ -2,6 +2,17 @@
   "name": "pathoscope",
   "private": true,
   "version": "0.0.0",
+  "description": "Follow the evidence from exposure to disease — a source-aware biomedical research workstation with provenance on every claim.",
+  "author": "Ademola Emmanuel Tolulope (https://github.com/AdemolaTolulope)",
+  "license": "MIT",
+  "homepage": "https://github.com/AdemolaTolulope/pathoscope#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AdemolaTolulope/pathoscope.git"
+  },
+  "bugs": {
+    "url": "https://github.com/AdemolaTolulope/pathoscope/issues"
+  },
   "type": "module",
   "scripts": {
     "dev": "vite",
