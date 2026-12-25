@@ -1,0 +1,125 @@
+/* Reference-matched Interaction Intelligence workspace: near-black blue-green scientific instrument palette. */
+.app-shell:has(.interaction-page){--bg:#030706;--bg-raised:#070d10;--panel:#081419;--panel-2:#0a1b20;--panel-3:#10272b;--line:rgba(79,177,183,.15);--line-strong:rgba(82,207,208,.31);--text:#e8f5f4;--text-2:#a7c2c4;--text-3:#698b90;--teal:#21dfc0;--cyan:#25c9ed;--green:#17d69f;--amber:#e6b65e;--sans:'Space Grotesk','Inter Variable',Inter,system-ui,sans-serif;color-scheme:dark}
+.interaction-page{gap:14px;background:#030706}
+.interaction-workspace-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(420px,.92fr);gap:12px;align-items:stretch}
+.interaction-network-region,.interaction-structure-context{min-width:0;overflow:hidden;border:1px solid rgba(63,174,184,.19);border-radius:5px;background:linear-gradient(145deg,#08151a 0%,#050b0d 72%);box-shadow:0 14px 36px rgba(0,0,0,.24)}
+.interaction-network-region .map-shell{height:100%;border:0;border-radius:0;background:#050b0d}
+.interaction-network-region .map-titlebar{height:55px;background:#071014;border-color:rgba(73,175,184,.14)}
+.interaction-network-region .map-titlebar strong{font-size:12px;letter-spacing:.01em;color:#e6f6f4}
+.interaction-network-region .map-titlebar small{font-size:9px;color:#7fa6aa}
+.interaction-network-region .investigation-map{background:#04090b}
+.interaction-network-region .map-toolbar{height:auto;min-height:42px;flex-wrap:wrap;gap:8px;padding:7px 12px;background:#071115;border-color:rgba(76,180,190,.14)}
+.map-toolbar-rich .map-legend{flex:1;flex-wrap:wrap;gap:12px}
+.map-toolbar-rich .map-legend span{color:#86a9aa;font-size:9px}
+.map-toolbar-rich .map-tools{flex-wrap:wrap}
+.map-toolbar-rich .map-tools input,.map-toolbar-rich .map-tools select{height:27px;padding:0 8px;border:1px solid rgba(82,185,195,.24);border-radius:3px;background:#08171b;color:#c5e0df;font:9px Inter,system-ui,sans-serif}
+.map-toolbar-rich .map-tools input{width:120px}
+.map-toolbar-rich .map-tools button{min-width:26px;height:26px;border-color:rgba(82,185,195,.22);color:#9bcacc;font:9px Inter,system-ui,sans-serif}
+.interaction-network-region .map-canvas{height:540px;background-color:#03090c;background-image:radial-gradient(ellipse at 46% 42%,rgba(4,93,107,.13),transparent 58%)}
+.interaction-network-region .map-canvas svg{transform-box:fill-box;touch-action:none}
+.interaction-network-region .node-label{fill:#e0f7f6;font:600 11px Inter,system-ui,sans-serif}
+.interaction-network-region .node-type{fill:#6ca3a8;font:8px 'JetBrains Mono',monospace}
+.interaction-network-region .edge-label{fill:#67a8aa;font:8px Inter,system-ui,sans-serif}
+.interaction-network-region .map-inspector{min-height:120px;grid-template-columns:.64fr 1.8fr;background:#071115;border-color:rgba(76,180,190,.17)}
+.interaction-network-region .map-inspector .inspector-class{display:none}
+.interaction-network-region .inspector-kicker{color:#56a6a8;font-size:8px}
+.interaction-network-region .inspector-selected strong{font-size:14px;color:#e6f6f4}
+.interaction-network-region .inspector-selected small{font:9px 'JetBrains Mono',monospace;color:#87aaad}
+.interaction-network-region .inspector-relationship p{font-size:10px;line-height:1.55;color:#c2d9da}
+.interaction-network-region .inspector-relationship small{font-size:9px;line-height:1.5;color:#83a4a7}
+.interaction-network-region .inspector-relationship a{margin-top:4px;font-size:9px;color:#31ddce}
+.interaction-network-region .map-footnote{height:31px;background:#050e11;color:#678a8e;font-size:8px}
+.interaction-structure-context{padding:0 12px 12px;background:linear-gradient(155deg,#09181c,#050b0d 68%)}
+.interaction-structure-head{min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 2px;border-bottom:1px solid rgba(72,175,184,.16)}
+.interaction-structure-head .eyebrow{color:#47b8bb;font:8px 'JetBrains Mono',monospace;letter-spacing:.12em}
+.interaction-structure-head h2{margin:4px 0;font-size:15px;font-weight:580;letter-spacing:-.025em;color:#e6f7f4}
+.interaction-structure-head p{max-width:440px;margin:0;color:#81a3a5;font-size:9px;line-height:1.5}
+.structure-seed-tabs{display:flex;gap:5px;flex-shrink:0}
+.structure-seed-tabs button{padding:6px 8px;border:1px solid rgba(80,182,191,.2);border-radius:3px;background:#071317;color:#8db3b5;font:9px 'JetBrains Mono',monospace;cursor:pointer}
+.structure-seed-tabs button.active{border-color:#18bda9;background:rgba(14,193,166,.12);color:#5bf0d2}
+.interaction-structure-context .structure-workspace{overflow:visible;border:0;border-radius:0;background:transparent}
+.interaction-structure-context .structure-heading{padding:8px 0;border:0}
+.interaction-structure-context .structure-heading h2{font-size:12px;color:#d8eeec}
+.interaction-structure-context .structure-heading p{font-size:8px;color:#729496}
+.interaction-structure-context .structure-accession{display:none}
+.interaction-structure-context .structure-body{padding:0}
+.interaction-structure-context .structure-select-row{margin:0 0 8px}
+.interaction-structure-context .structure-select-row>div{gap:7px}
+.interaction-structure-context .structure-select-row .eyebrow{font-size:7px;color:#579fa2}
+.interaction-structure-context .structure-select-row select{max-width:100%;font-size:8px;background:#071316;border-color:rgba(80,182,191,.2)}
+.interaction-structure-context .structure-counts{font-size:7px;white-space:nowrap}
+.interaction-structure-context .viewer-layout{grid-template-columns:minmax(0,1fr);gap:8px}
+.interaction-structure-context .viewer-outer{border-color:rgba(58,174,189,.24);border-radius:4px;background:#02090d}
+.interaction-structure-context .viewer-toolbar{background:rgba(3,12,16,.93);border-color:rgba(68,166,178,.19)}
+.interaction-structure-context .viewer-status{color:#b6d5d6;font-size:8px}
+.interaction-structure-context .viewer-buttons select,.interaction-structure-context .viewer-buttons button{background:#07171b;border-color:rgba(68,172,181,.23);color:#a9d3d1}
+.interaction-structure-context .protein-viewer{height:500px;margin-top:35px;background:radial-gradient(ellipse at center,#071b22 0%,#02090d 72%)}
+.interaction-structure-context .structure-info{display:grid;grid-template-columns:1fr 1.3fr;gap:5px 14px;padding:9px 11px;border:1px solid rgba(69,167,178,.15);background:#071216}
+.interaction-structure-context .structure-info>.eyebrow,.interaction-structure-context .structure-info h3,.interaction-structure-context .structure-info .structure-badges,.interaction-structure-context .structure-info dl{grid-column:1/-1}
+.interaction-structure-context .structure-info h3{font-size:12px;color:#d6ecea}
+.interaction-structure-context .structure-info dl{grid-template-columns:1fr auto;margin:6px 0;padding:7px 0;border-color:rgba(65,154,165,.16)}
+.interaction-structure-context .structure-info dt{font-size:8px;color:#709295}
+.interaction-structure-context .structure-info dd{font-size:8px;color:#bad2d1}
+.interaction-structure-context .structure-title,.interaction-structure-context .structure-disclaimer{margin:3px 0;font-size:8px;line-height:1.5;color:#8faeaf}
+.interaction-structure-context .structure-related-link{font-size:8px}
+.interaction-structure-context .structure-source-foot{font-size:7px;color:#668589}
+.interaction-page>.caution-box{border:1px solid rgba(222,172,77,.19);background:rgba(102,67,12,.09);color:#d8bd84}
+.interaction-page>.caution-box p{font-size:9px;line-height:1.55}
+@media(max-width:1120px){.interaction-workspace-grid{grid-template-columns:1fr}.interaction-network-region .map-canvas{height:460px}.interaction-structure-context .protein-viewer{height:540px}}
+@media(max-width:650px){.interaction-network-region .map-canvas{height:360px}.interaction-structure-context{padding:0 8px 9px}.interaction-structure-head{align-items:flex-start;flex-direction:column}.structure-seed-tabs{width:100%}.interaction-structure-context .protein-viewer{height:390px}.interaction-network-region .map-inspector{grid-template-columns:1fr}.interaction-network-region .map-inspector .inspector-relationship{border-top:1px solid rgba(82,180,190,.15);padding-top:8px}.map-toolbar-rich .map-tools{width:100%}.map-toolbar-rich .map-tools input{flex:1}}
+/* Cytoscape/graph-tool inspired data dock from the supplied network-workbench reference. */
+.interaction-data-table{border-top:1px solid rgba(66,165,178,.2);background:#071115}
+.table-toolbar{min-height:43px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:5px 10px;border-bottom:1px solid rgba(66,165,178,.14);background:#0a171b}
+.table-tools{display:flex;align-items:center;gap:9px;color:#8db8b9}
+.table-grid-icon{color:#32e0c3;font-size:17px}
+.table-view-icon{color:#699295;font-size:15px}
+.table-divider{height:18px;border-left:1px solid rgba(83,162,170,.22)}
+.table-tools strong{font-size:10px;font-weight:560;color:#d5e9e8}
+.table-tools small{font-size:8px;color:#719496}
+.table-toolbar nav{display:flex;gap:2px}
+.table-toolbar nav button{padding:6px 9px;border:1px solid transparent;border-radius:3px;background:transparent;color:#82a6a8;font-size:8px;cursor:pointer}
+.table-toolbar nav button.active{border-color:rgba(40,183,190,.24);background:#0d3137;color:#55e1dc}
+.table-scroll{max-height:170px;overflow:auto}
+.table-scroll table{width:100%;border-collapse:collapse;white-space:nowrap}
+.table-scroll th{position:sticky;top:0;padding:7px 9px;border-bottom:1px solid rgba(82,159,167,.17);background:#0a171b;color:#81a5a7;text-align:left;font:8px 'JetBrains Mono',monospace;letter-spacing:.02em}
+.table-scroll td{padding:7px 9px;border-bottom:1px solid rgba(80,148,155,.09);color:#b4cdcd;font-size:8px}
+.table-scroll tbody tr:hover{background:rgba(13,175,171,.07);cursor:pointer}
+.table-scroll td a{display:inline-flex;align-items:center;gap:4px;color:#39d9cc}
+.table-footnote{margin:0;padding:6px 10px;color:#68898c;font-size:7px;line-height:1.4;border-top:1px solid rgba(73,153,162,.1)}
+.interaction-network-region .map-canvas svg{touch-action:none;cursor:grab}
+.interaction-network-region .map-canvas svg:active{cursor:grabbing}
+.interaction-structure-context .protein-viewer{position:relative;background:radial-gradient(ellipse at 50% 48%,rgba(0,95,118,.2) 0%,rgba(0,46,60,.12) 33%,#02090d 74%)}
+.interaction-structure-context .protein-viewer:after{content:'';position:absolute;inset:12% 13%;pointer-events:none;background:radial-gradient(ellipse,rgba(13,188,191,.08),transparent 67%);filter:blur(20px)}
+@media(max-width:620px){.table-toolbar{align-items:flex-start;flex-direction:column}.table-toolbar nav{width:100%;overflow:auto}.table-toolbar nav button{flex:1;white-space:nowrap}.table-tools small{display:none}}
+.map-toolbar-rich .network-seed-form{display:flex;align-items:center;gap:4px}
+.map-toolbar-rich .network-seed-form input{width:124px}
+.map-toolbar-rich .network-seed-form button{height:26px;padding:0 8px;border:1px solid rgba(35,204,191,.3);border-radius:3px;background:rgba(15,153,143,.15);color:#60e6d5;font-size:8px;cursor:pointer}
+@media(max-width:700px){.map-toolbar-rich .network-seed-form{flex:1}.map-toolbar-rich .network-seed-form input{width:100%;min-width:70px}}
+/* Typography tuned to the supplied cinematic molecular-software references. */
+.interaction-page,.interaction-page button,.interaction-page input,.interaction-page select{font-family:'Space Grotesk','Inter Variable',Inter,system-ui,sans-serif}
+.interaction-page .page-heading h1,.interaction-page .interaction-structure-head h2,.interaction-page .map-titlebar strong{font-family:'Space Grotesk','Inter Variable',Inter,system-ui,sans-serif;font-weight:550;letter-spacing:-.035em}
+.interaction-page .eyebrow,.interaction-page .inspector-kicker,.interaction-page .map-record-id,.interaction-page .structure-info dd,.interaction-page .table-scroll th{font-family:'JetBrains Mono',monospace;letter-spacing:.08em}
+.interaction-page .page-heading>div>p,.interaction-page .interaction-structure-head p,.interaction-page .inspector-relationship p,.interaction-page .structure-info .structure-disclaimer{font-family:'Inter Variable',Inter,system-ui,sans-serif;line-height:1.6}
+.interaction-page .map-titlebar strong{font-size:13px}
+/* Composition pass: full-width molecular workbench, not the inherited generic module-card layout. */
+.module-page:has(.interaction-page){width:100%;max-width:none;padding:15px 18px 24px}
+.module-page:has(.interaction-page)>.page-heading{display:none}
+.interaction-page{width:100%;gap:12px;background:radial-gradient(ellipse at 61% 36%,rgba(0,83,92,.13),transparent 46%),#030706}
+.interaction-masthead{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:4px 3px 12px;border-bottom:1px solid rgba(58,162,172,.16)}
+.interaction-masthead .eyebrow{color:#49b9bb;font-size:8px;letter-spacing:.16em}
+.interaction-masthead h1{margin:5px 0 3px;color:#e7f4f1;font:550 22px 'Space Grotesk','Inter Variable',Inter,sans-serif;letter-spacing:-.045em}
+.interaction-masthead p{margin:0;color:#7e9da0;font:9px 'Inter Variable',Inter,sans-serif;letter-spacing:.01em}
+.interaction-masthead-sources{display:flex;gap:7px;align-items:center}
+.interaction-masthead-sources span{display:flex;align-items:center;gap:6px;padding:6px 8px;border:1px solid rgba(75,175,179,.16);border-radius:3px;background:rgba(7,26,29,.7);color:#88b2b2;font:7px 'JetBrains Mono',monospace;letter-spacing:.07em;white-space:nowrap}
+.interaction-masthead-sources i{width:5px;height:5px;border-radius:50%;background:#22d4b9;box-shadow:0 0 8px rgba(34,212,185,.65)}
+.interaction-workspace-grid{grid-template-columns:minmax(0,1.06fr) minmax(430px,.94fr);gap:10px}
+.interaction-network-region,.interaction-structure-context{border-radius:3px;border-color:rgba(48,153,166,.22);box-shadow:0 12px 42px rgba(0,0,0,.3)}
+.interaction-network-region .map-titlebar{background:linear-gradient(90deg,#071316,#0a1d20 54%,#071114)}
+.interaction-network-region .map-canvas{height:570px;background-image:linear-gradient(rgba(51,122,136,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(51,122,136,.035) 1px,transparent 1px),radial-gradient(ellipse at 51% 45%,rgba(0,92,112,.18),transparent 61%);background-size:28px 28px,28px 28px,auto}
+.interaction-structure-context{background:linear-gradient(160deg,rgba(8,28,31,.97),rgba(3,9,12,.98) 72%)}
+.interaction-structure-context .interaction-structure-head{min-height:78px}
+.interaction-structure-context .protein-viewer{height:530px;background:radial-gradient(ellipse at 50% 48%,rgba(0,105,124,.24) 0%,rgba(0,51,67,.14) 39%,#02080b 76%)}
+.interaction-network-region .map-inspector{background:linear-gradient(90deg,#061014,#09171a)}
+.interaction-data-table{box-shadow:0 -4px 22px rgba(0,0,0,.14)}
+@media(max-width:1060px){.module-page:has(.interaction-page){padding:12px}.interaction-workspace-grid{grid-template-columns:1fr}.interaction-network-region .map-canvas{height:500px}.interaction-structure-context .protein-viewer{height:520px}}
+@media(max-width:650px){.interaction-masthead{align-items:flex-start;flex-direction:column}.interaction-masthead-sources{flex-wrap:wrap}.module-page:has(.interaction-page){padding:9px}.interaction-network-region .map-canvas{height:360px}}
