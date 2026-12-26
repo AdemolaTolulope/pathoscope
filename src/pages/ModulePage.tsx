@@ -89,6 +89,6 @@ export function ModulePage() {
 
     {is('/evidence') && <><EvidenceReportBuilder/><details className="evidence-pathway-details"><summary>Inspect the live PINK1–PRKN pathway record and linked references <ArrowRight size={12}/></summary><PathwayExplorer/></details><div className="caution-box"><TriangleAlert size={16}/><p>Reports preserve source links and search dates; they are reproducible retrieval snapshots, not systematic reviews or causal assessments.</p></div></>}
 
-    <div className="module-footer"><span>PATHOSCOPE · live-source research prototype</span><Link to="/">Return to command centre <ArrowRight size={12}/></Link><span>Unvalidated hypotheses remain labelled as hypotheses.</span><span className="build-stamp">build {__BUILD_COMMIT__} · {__BUILD_TIME__.slice(0, 16).replace('T', ' ')} UTC</span></div>
+    <div className="module-footer"><span>PATHOSCOPE · live-source research prototype</span><Link to="/">Return to command centre <ArrowRight size={12}/></Link><span>Unvalidated hypotheses remain labelled as hypotheses.</span><span className="build-stamp">build {__BUILD_COMMIT__.slice(0, 7)} · {__BUILD_TIME__.slice(0, 16).replace('T', ' ')} UTC</span></div>
   </div>
 }
