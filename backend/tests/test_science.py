@@ -63,3 +63,23 @@ def test_ncbi_and_pubmed_summaries_keep_identifiers():
     assert article["pmid"] == "24660806"
     assert article["year"] == "2014"
     assert article["doi"] == "10.123/example"
+
+
+def test_reactome_search_species_is_a_displayable_label_not_a_join_target():
+    """Regression: Reactome search returns species as a single label string.
+
+    The UI previously called .join() on it and crashed the Pathway Explorer.
+    The normaliser must keep emitting a string (or empty), never a non-iterable
+    that a consumer might assume is an array of labels without checking.
+    """
+    raw = {"results": [{"entries": [
+        {"stId": "R-HSA-5205685", "name": "PINK1-PRKN mediated mitophagy", "type": "Pathway", "species": ["Homo sapiens"]},
+        {"stId": "R-HSA-1111", "name": "No species returned", "type": "Pathway"},
+        {"stId": "R-HSA-2222", "name": "Duplicate", "type": "Pathway", "species": ["Homo sapiens"]},
+        {"stId": "R-HSA-2222", "name": "Duplicate", "type": "Pathway", "species": ["Homo sapiens"]},
+    ]}]}
+    rows = normalize_reactome_search(raw)
+    assert [r["st_id"] for r in rows] == ["R-HSA-5205685", "R-HSA-1111", "R-HSA-2222"]
+    assert rows[0]["species"] == "Homo sapiens"
+    assert isinstance(rows[0]["species"], str)
+    assert not rows[1]["species"]
