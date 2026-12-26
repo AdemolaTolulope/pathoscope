@@ -35,25 +35,48 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(title="PATHOSCOPE Scientific Source Gateway", version="0.3.0", lifespan=lifespan)
 
+# Upstream sources (NCBI E-utilities especially) return 429/5xx under bursty
+# load. Retrying briefly turns a transient blip into a successful retrieval
+# instead of a failed panel that a reader could mistake for "nothing found".
+RETRYABLE_STATUS = {429, 500, 502, 503, 504}
+RETRY_ATTEMPTS = 3
+RETRY_BACKOFF_SECONDS = 0.4
+
+
 async def get_json(request: Request, url: str, *, params: dict[str, Any] | None = None, body: Any = None, ttl: int | None = None) -> Any:
     key = cache_key(url, params, body)
     cached = await request.app.state.cache.get(key)
     if cached is not None:
         return cached
-    try:
-        client: httpx.AsyncClient = request.app.state.http
-        if body is not None:
-            response = await client.post(url, params=params, json=body)
-        else:
-            response = await client.get(url, params=params)
-        response.raise_for_status()
-        data = response.json()
-    except httpx.HTTPStatusError as exc:
-        raise HTTPException(status_code=502, detail=f"Upstream source returned HTTP {exc.response.status_code}: {url.split('/')[2]}") from exc
-    except (httpx.RequestError, ValueError) as exc:
-        raise HTTPException(status_code=503, detail=f"Source request failed: {type(exc).__name__}") from exc
-    await request.app.state.cache.set(key, data, ttl)
-    return data
+    call_params = params
+    # NCBI allows 3 req/s anonymously, 10/s with a key. Supplying one is optional.
+    api_key = os.environ.get("NCBI_API_KEY")
+    if api_key and "ncbi.nlm.nih.gov" in url:
+        call_params = {**(params or {}), "api_key": api_key}
+    client: httpx.AsyncClient = request.app.state.http
+    last_status: int | None = None
+    for attempt in range(RETRY_ATTEMPTS):
+        try:
+            if body is not None:
+                response = await client.post(url, params=call_params, json=body)
+            else:
+                response = await client.get(url, params=call_params)
+            last_status = response.status_code
+            if response.status_code in RETRYABLE_STATUS and attempt < RETRY_ATTEMPTS - 1:
+                await asyncio.sleep(RETRY_BACKOFF_SECONDS * (2 ** attempt))
+                continue
+            response.raise_for_status()
+            data = response.json()
+            await request.app.state.cache.set(key, data, ttl)
+            return data
+        except httpx.HTTPStatusError as exc:
+            raise HTTPException(status_code=502, detail=f"Upstream source returned HTTP {exc.response.status_code}: {url.split('/')[2]}") from exc
+        except (httpx.RequestError, ValueError) as exc:
+            if attempt < RETRY_ATTEMPTS - 1 and not isinstance(exc, ValueError):
+                await asyncio.sleep(RETRY_BACKOFF_SECONDS * (2 ** attempt))
+                continue
+            raise HTTPException(status_code=503, detail=f"Source request failed: {type(exc).__name__}") from exc
+    raise HTTPException(status_code=502, detail=f"Upstream source returned HTTP {last_status}: {url.split('/')[2]}")
 
 async def get_bytes(request: Request, url: str) -> bytes:
     cached = await request.app.state.file_cache.get(url)
