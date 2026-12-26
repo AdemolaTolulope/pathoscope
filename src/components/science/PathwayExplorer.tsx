@@ -4,6 +4,14 @@ import { Link } from 'react-router-dom'
 import { apiGet, type Pathway, type PathwaySearchResult } from '../../data/api'
 import { PubMedRecords } from './PubMedRecords'
 
+// Reactome's search endpoint returns `species` as a single label string, while
+// other payloads may carry an array. Normalise both so a label can never throw
+// inside render (a thrown component blanks the whole route).
+function speciesLabel(species: string | string[] | null | undefined): string {
+  const list = Array.isArray(species) ? species : species ? [species] : []
+  return list.filter(Boolean).join(', ') || 'Species not returned'
+}
+
 export function PathwayExplorer() {
   const [query, setQuery] = useState('PINK1 PRKN mitophagy')
   const [searchResults, setSearchResults] = useState<PathwaySearchResult['pathways']>([])
@@ -41,7 +49,7 @@ export function PathwayExplorer() {
       {loadingSearch && <p className="inline-source-state"><LoaderCircle size={14} className="spin"/>Searching Reactome…</p>}
       {!loadingSearch && error && !searchResults.length && <p className="inline-source-error"><TriangleAlert size={13}/>{error}<button onClick={() => { setLoadingSearch(true); setSearchAttempt(v => v + 1) }}>Retry</button></p>}
       {!loadingSearch && !error && searchResults.length === 0 && <p className="inline-source-state">Reactome returned no pathway records for this query. No pathway is inferred.</p>}
-      <div className="pathway-result-list">{searchResults.slice(0,8).map(p => <button key={p.identifier} onClick={() => setSelected(p.identifier)} className={`pathway-result ${selected === p.identifier ? 'selected' : ''}`}><span className="pathway-result-id">{p.identifier}</span><strong>{p.name}</strong><small>{p.species.join(', ') || 'Species not returned'}</small><ArrowRight size={13}/></button>)}</div>
+      <div className="pathway-result-list">{searchResults.slice(0,8).map(p => <button key={p.identifier} onClick={() => setSelected(p.identifier)} className={`pathway-result ${selected === p.identifier ? 'selected' : ''}`}><span className="pathway-result-id">{p.identifier}</span><strong>{p.name}</strong><small>{speciesLabel(p.species)}</small><ArrowRight size={13}/></button>)}</div>
     </div>
     <div className="pathway-detail-area">
       {loadingRecord && <div className="source-loading"><LoaderCircle size={17} className="spin"/>Retrieving pathway, event hierarchy, participants, and citations…</div>}

@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import asyncio
+import os
 import re
 from urllib.parse import quote
 from contextlib import asynccontextmanager
@@ -72,7 +73,7 @@ async def get_bytes(request: Request, url: str) -> bytes:
 
 @app.get("/api/health")
 async def health():
-    return {"status": "ok", "service": "pathoscope-source-gateway", "time": utc_now(), "sources": ["UniProtKB", "Reactome Content Service", "STRING", "RCSB PDB", "AlphaFold DB", "NCBI Gene", "PubMed E-utilities", "PubChem PUG REST", "ChEMBL API"]}
+    return {"status": "ok", "service": "pathoscope-source-gateway", "commit": (os.environ.get("RENDER_GIT_COMMIT") or "local")[:7], "time": utc_now(), "sources": ["UniProtKB", "Reactome Content Service", "STRING", "RCSB PDB", "AlphaFold DB", "NCBI Gene", "PubMed E-utilities", "PubChem PUG REST", "ChEMBL API"]}
 
 @app.get("/api/diseases/search")
 async def disease_search(request: Request, q: str = Query(..., min_length=2, max_length=100), limit: int = Query(10, ge=1, le=20)):
