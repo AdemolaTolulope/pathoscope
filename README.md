@@ -80,6 +80,42 @@ pytest             # 9 unit tests, no network required
 
 ---
 
+## 🚀 Deploy live on Render
+
+One container serves everything: the `Dockerfile` builds the Vite bundle and FastAPI serves it alongside `/api/*` on a single origin — no separate static site, no CORS, no proxy config.
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/AdemolaTolulope/pathoscope)
+
+**Option A — dashboard (fastest, ~4 min)**
+
+1. [render.com](https://dashboard.render.com) → **New + → Web Service** → connect the `pathoscope` repo.
+2. **Language:** `Docker` · **Branch:** `main` · **Region:** closest to you (e.g. Frankfurt).
+3. **Instance type:** `Free` · **Health check path:** `/api/health`.
+4. Create — Render builds the image and deploys on every push to `main`.
+
+**Option B — Blueprint (reproducible, uses the committed [`render.yaml`](render.yaml))**
+
+**New + → Blueprint** → select the repo → **Apply**. The service, plan, region and health check are all declared in the file.
+
+<details>
+<summary><b>What the deployment does, and free-tier caveats</b></summary>
+
+- Build: `node:22-alpine` runs `npm ci && npm run build` → static bundle.
+- Runtime: `python:3.12-slim` installs `requirements.txt` and runs `uvicorn backend.main:app --host 0.0.0.0 --port $PORT` (Render injects `PORT`).
+- Health check: `GET /api/health` returns the service status and the upstream source roster.
+- SPA routing works on deep links (`/disease`, `/structural`, …) because FastAPI falls back to `index.html` for non-`/api` paths.
+- **Free plan:** the instance sleeps after ~15 min idle, so the first request afterwards takes ~50 s to wake. Upgrade to a paid instance to keep it always-on.
+- No database, secrets or API keys are required — every source is a public API called at request time.
+- Local equivalent:
+
+```bash
+docker build -t pathoscope .
+docker run -p 8000:8000 -e PORT=8000 pathoscope
+```
+</details>
+
+---
+
 ## 🧭 The ten workspaces
 
 Each route is a different question, not a different dashboard skin.
