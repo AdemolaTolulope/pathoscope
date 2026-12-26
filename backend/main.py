@@ -392,4 +392,9 @@ if DIST_DIR.is_dir():
         candidate = (DIST_DIR / spa_path).resolve()
         if spa_path and candidate.is_file() and DIST_DIR.resolve() in candidate.parents:
             return FileResponse(candidate)
+        # A missing asset (favicon.ico, og-image.jpg, old hashed bundles…) must
+        # 404 rather than be answered with the HTML shell — otherwise browsers
+        # receive HTML where they expect an image and show a broken icon.
+        if Path(spa_path).suffix:
+            raise HTTPException(404, "Static asset not found")
         return FileResponse(DIST_DIR / "index.html")
