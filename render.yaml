@@ -1,0 +1,15 @@
+# Render Blueprint — https://render.com/docs/blueprint-spec
+# One web service: the Dockerfile builds the React frontend and serves it from
+# FastAPI, so the UI and /api/* share a single origin. Free plan, no database.
+services:
+  - type: web
+    name: pathoscope
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    region: oregon
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: PORT
+        value: 8000

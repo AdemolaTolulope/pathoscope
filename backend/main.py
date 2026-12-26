@@ -7,9 +7,12 @@ from contextlib import asynccontextmanager
 from datetime import datetime, timezone
 from typing import Any
 
+from pathlib import Path
+
 import httpx
 from fastapi import FastAPI, HTTPException, Query, Request
-from fastapi.responses import Response
+from fastapi.responses import FileResponse, Response
+from fastapi.staticfiles import StaticFiles
 
 from .science import (
     ALPHAFOLD, EUTILS, RCSB_DATA, RCSB_FILES, RCSB_SEARCH, REACTOME, STRING, UNIPROT,
@@ -369,3 +372,23 @@ async def dgi(request: Request):
     pathway_available = not isinstance(pathway, Exception)
     network_rows = network.get("interactions", []) if available else []
     return evaluate_dgi_evidence(network_rows, pathway if pathway_available else None, network_available=available, pathway_available=pathway_available)
+
+# --- Production frontend ------------------------------------------------------
+# `npm run build` emits ./dist. When it exists (container/production) this same
+# process serves the SPA, so the UI and the /api routes share one origin and no
+# CORS or reverse-proxy configuration is required. In development ./dist is
+# usually absent and Vite serves the UI on :5173 with its own /api proxy.
+DIST_DIR = Path(__file__).resolve().parent.parent / "dist"
+
+if DIST_DIR.is_dir():
+    if (DIST_DIR / "assets").is_dir():
+        app.mount("/assets", StaticFiles(directory=DIST_DIR / "assets"), name="assets")
+
+    @app.get("/{spa_path:path}", include_in_schema=False)
+    async def serve_spa(spa_path: str):
+        if spa_path.startswith("api/"):
+            raise HTTPException(404, "Unknown API route")
+        candidate = (DIST_DIR / spa_path).resolve()
+        if spa_path and candidate.is_file() and DIST_DIR.resolve() in candidate.parents:
+            return FileResponse(candidate)
+        return FileResponse(DIST_DIR / "index.html")
