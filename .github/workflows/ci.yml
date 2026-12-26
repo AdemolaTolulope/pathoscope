@@ -62,4 +62,9 @@ jobs:
           curl -fsS http://localhost:8000/api/health
           curl -fsS http://localhost:8000/ | grep -q 'id="root"'
           curl -fsS -o /dev/null -w "SPA deep link: %{http_code}\n" http://localhost:8000/disease
+          # The brand icons must be served as images, never as the HTML shell
+          curl -fsS -o /dev/null -w "favicon.ico: %{content_type}\n" http://localhost:8000/favicon.ico | grep -q image
+          curl -fsS -o /dev/null -w "favicon.svg: %{content_type}\n" http://localhost:8000/favicon.svg | grep -q image
+          curl -fsS -o /dev/null -w "apple-touch-icon: %{content_type}\n" http://localhost:8000/apple-touch-icon.png | grep -q image
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:8000/missing.png)" = "404"
           docker rm -f pathoscope
