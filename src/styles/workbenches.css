@@ -1,0 +1,737 @@
+/* Live workbench surfaces: Compound Intelligence, Environmental Intelligence,
+   Research Agent and Evidence & Reports. These were shipped without stylesheet
+   coverage, so their controls and result cards rendered as raw browser defaults. */
+
+.compound-workbench,
+.environment-live,
+.research-agent-workbench,
+.evidence-report-builder {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+/* ---------- search / query controls ---------- */
+
+.compound-search-form,
+.agent-question-form {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--panel);
+}
+
+.compound-search-form > svg {
+  flex-shrink: 0;
+  color: var(--text-3);
+}
+
+.compound-search-form input,
+.agent-question-form textarea {
+  min-width: 0;
+  flex: 1;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--bg-raised);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 11.5px;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.compound-search-form input::placeholder,
+.agent-question-form textarea::placeholder {
+  color: var(--text-3);
+}
+
+.compound-search-form input:focus,
+.agent-question-form textarea:focus {
+  outline: none;
+  border-color: rgba(89, 210, 194, 0.45);
+  box-shadow: 0 0 0 3px rgba(89, 210, 194, 0.08);
+}
+
+.compound-search-form button,
+.agent-question-form button {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border: 1px solid rgba(89, 210, 194, 0.32);
+  border-radius: 4px;
+  background: rgba(89, 210, 194, 0.1);
+  color: var(--teal);
+  font-size: 10.5px;
+  font-weight: 550;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.compound-search-form button:hover:not(:disabled),
+.agent-question-form button:hover:not(:disabled) {
+  background: rgba(89, 210, 194, 0.17);
+  border-color: rgba(89, 210, 194, 0.5);
+}
+
+.compound-search-form button:disabled,
+.agent-question-form button:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.agent-question-form {
+  align-items: stretch;
+}
+
+/* ---------- states ---------- */
+
+.compound-state,
+.agent-run-state {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 12px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--bg-raised);
+  color: var(--text-2);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.compound-state svg,
+.agent-run-state svg {
+  flex-shrink: 0;
+  color: var(--teal);
+}
+
+.compound-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 11px 12px;
+  border: 1px solid rgba(233, 132, 126, 0.32);
+  border-radius: 5px;
+  background: rgba(233, 132, 126, 0.07);
+  color: var(--red);
+  font-size: 11px;
+  line-height: 1.55;
+}
+
+.compound-error svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+/* ---------- compound results ---------- */
+
+.compound-source-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  padding: 9px 11px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--bg-raised);
+  color: var(--text-2);
+  font: 9.5px var(--mono);
+  letter-spacing: 0.03em;
+}
+
+.compound-source-summary b {
+  color: var(--text);
+  font-weight: 500;
+}
+
+.compound-record-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
+  gap: 10px;
+}
+
+.compound-record {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--panel);
+}
+
+.compound-record-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.compound-record-top .source-label {
+  color: var(--teal);
+  font: 8.5px var(--mono);
+  letter-spacing: 0.06em;
+}
+
+.compound-record-top a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--text-3);
+  font-size: 9px;
+}
+
+.compound-record-top a:hover {
+  color: var(--teal);
+}
+
+.compound-record h3 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 550;
+  letter-spacing: -0.015em;
+}
+
+.compound-iupac {
+  margin: 0;
+  color: var(--text-3);
+  font-size: 10.5px;
+  line-height: 1.5;
+}
+
+.compound-record dl {
+  display: grid;
+  grid-template-columns: minmax(88px, auto) 1fr;
+  gap: 5px 12px;
+  margin: 4px 0 0;
+  padding-top: 9px;
+  border-top: 1px solid var(--line);
+}
+
+.compound-record dt {
+  color: var(--text-3);
+  font: 8.5px var(--mono);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.compound-record dd {
+  margin: 0;
+  color: var(--text-2);
+  font-size: 10.5px;
+  word-break: break-word;
+}
+
+.compound-record dd.smiles {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  line-height: 1.5;
+}
+
+.compound-activity-button {
+  align-self: flex-start;
+  margin-top: 3px;
+  padding: 6px 9px;
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  background: var(--bg-raised);
+  color: var(--teal);
+  font-size: 9.5px;
+  cursor: pointer;
+}
+
+.compound-activity-button:hover {
+  border-color: var(--teal);
+  background: rgba(89, 210, 194, 0.08);
+}
+
+/* ---------- ChEMBL activity panel ---------- */
+
+.compound-activity-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 13px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--panel);
+}
+
+.compound-activity-panel > header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.compound-activity-panel h3 {
+  margin: 4px 0 0;
+  font-size: 13px;
+  font-weight: 550;
+}
+
+.compound-activity-panel > header > button {
+  padding: 5px 8px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--text-2);
+  font-size: 9px;
+  cursor: pointer;
+}
+
+.compound-activity-panel > header > button:hover {
+  border-color: var(--line-strong);
+  color: var(--text);
+}
+
+.activity-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+}
+
+.activity-table-wrap table {
+  width: 100%;
+  min-width: 620px;
+  border-collapse: collapse;
+  font-size: 10px;
+}
+
+.activity-table-wrap th {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--line-strong);
+  background: var(--bg-raised);
+  color: var(--text-3);
+  font: 8.5px var(--mono);
+  letter-spacing: 0.06em;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+.activity-table-wrap td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--line);
+  color: var(--text-2);
+  vertical-align: top;
+  line-height: 1.5;
+}
+
+.activity-table-wrap tr:last-child td {
+  border-bottom: 0;
+}
+
+.activity-table-wrap td small {
+  display: block;
+  margin-top: 3px;
+  color: var(--text-3);
+  font-size: 8.5px;
+  line-height: 1.45;
+}
+
+.activity-table-wrap td a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--teal);
+}
+
+/* ---------- scientific caveats ---------- */
+
+.scientific-caveat {
+  margin: 0;
+  padding: 9px 11px;
+  border-left: 2px solid var(--line-strong);
+  color: var(--text-3);
+  font-size: 9.5px;
+  line-height: 1.6;
+}
+
+/* ---------- environmental intelligence ---------- */
+
+.env-evidence-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 10px;
+}
+
+.env-evidence-grid > section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--panel);
+}
+
+.env-evidence-grid .eyebrow {
+  color: var(--text-3);
+}
+
+.env-record {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 9px 10px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--bg-raised);
+}
+
+.env-record b {
+  font-size: 10.5px;
+  font-weight: 550;
+  line-height: 1.5;
+}
+
+.env-record span {
+  color: var(--text-3);
+  font: 8.5px var(--mono);
+  letter-spacing: 0.03em;
+}
+
+.env-record a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--teal);
+  font-size: 9px;
+}
+
+.env-record a:hover {
+  text-decoration: underline;
+}
+
+.env-chembl {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  padding: 11px 12px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--bg-raised);
+}
+
+.env-chembl .eyebrow {
+  width: 100%;
+  color: var(--text-3);
+}
+
+.env-chembl a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 7px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  color: var(--text-2);
+  font-size: 9px;
+}
+
+.env-chembl a:hover {
+  border-color: var(--teal);
+  color: var(--teal);
+}
+
+.env-caution ul {
+  margin: 0;
+  padding-left: 15px;
+}
+
+.env-caution li {
+  margin-top: 3px;
+  font-size: 9.5px;
+  line-height: 1.55;
+}
+
+.env-caution b {
+  font-size: 10px;
+  letter-spacing: 0.02em;
+}
+
+/* ---------- research agent ---------- */
+
+.agent-brief {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 13px;
+  border: 1px solid rgba(89, 210, 194, 0.22);
+  border-radius: 6px;
+  background: linear-gradient(105deg, rgba(21, 61, 55, 0.28), var(--panel) 62%);
+}
+
+.agent-brief .eyebrow {
+  color: var(--teal);
+}
+
+.agent-brief h3 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 550;
+  letter-spacing: -0.02em;
+}
+
+.agent-brief p {
+  margin: 0;
+  max-width: 860px;
+  color: var(--text-2);
+  font-size: 10.5px;
+  line-height: 1.65;
+}
+
+.agent-result-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
+  gap: 10px;
+}
+
+.agent-result-grid > section {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--panel);
+}
+
+.agent-result-grid h3 {
+  margin: 0 0 2px;
+  color: var(--text-3);
+  font: 9px var(--mono);
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.agent-result-grid > section > a {
+  display: block;
+  padding: 7px 9px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--bg-raised);
+  color: var(--text-2);
+  font-size: 10px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.agent-result-grid > section > a:hover {
+  border-color: var(--teal);
+  color: var(--text);
+}
+
+.agent-result-grid > section > a b {
+  color: var(--cyan);
+  font-family: var(--mono);
+  font-size: 10px;
+}
+
+.agent-result-grid > section > a svg {
+  margin-left: 5px;
+  vertical-align: -1px;
+  color: var(--text-3);
+}
+
+.agent-result-grid > section > p {
+  margin: 0;
+  color: var(--text-3);
+  font-size: 10px;
+  line-height: 1.55;
+}
+
+/* ---------- evidence & reports ---------- */
+
+.report-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 11px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--bg-raised);
+  color: var(--text-2);
+  font: 9.5px var(--mono);
+  letter-spacing: 0.02em;
+}
+
+.report-actions > span {
+  flex: 1;
+  min-width: 220px;
+  color: var(--text-2);
+}
+
+.report-actions button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  background: var(--panel);
+  color: var(--teal);
+  font-family: var(--sans);
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.report-actions button:hover {
+  border-color: var(--teal);
+  background: rgba(89, 210, 194, 0.08);
+}
+
+.report-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 13px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--panel);
+}
+
+.report-preview > h3 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 550;
+  letter-spacing: -0.02em;
+}
+
+.report-preview > h4 {
+  margin: 9px 0 0;
+  padding-top: 9px;
+  border-top: 1px solid var(--line);
+  color: var(--text-3);
+  font: 9px var(--mono);
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.report-preview > h4:first-of-type {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.report-preview > p {
+  margin: 0;
+  color: var(--text-2);
+  font-size: 10.5px;
+  line-height: 1.6;
+}
+
+.report-timestamp {
+  color: var(--text-3) !important;
+  font: 9px var(--mono);
+  letter-spacing: 0.03em;
+}
+
+.report-citation {
+  display: block;
+  padding: 7px 9px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--bg-raised);
+  color: var(--text-2);
+  font-size: 10px;
+  line-height: 1.55;
+}
+
+.report-citation:hover {
+  border-color: var(--teal);
+  color: var(--text);
+}
+
+.report-source {
+  display: block;
+  color: var(--teal);
+  font: 9.5px var(--mono);
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.report-source:hover {
+  text-decoration: underline;
+}
+
+/* ---------- responsive ---------- */
+
+@media (max-width: 1120px) {
+  .compound-record-grid,
+  .env-evidence-grid,
+  .agent-result-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .compound-search-form,
+  .agent-question-form {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .compound-search-form > svg {
+    display: none;
+  }
+
+  .compound-search-form button,
+  .agent-question-form button {
+    width: 100%;
+  }
+
+  .compound-record-grid,
+  .env-evidence-grid,
+  .agent-result-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .report-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .report-actions button {
+    justify-content: center;
+  }
+
+  .compound-record dl {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.env-source-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  color: var(--text-3);
+  font: 9px var(--mono);
+  letter-spacing: 0.04em;
+}
+
+.env-source-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--teal);
+}
+
+.env-source-links a:hover {
+  text-decoration: underline;
+}

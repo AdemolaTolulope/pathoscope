@@ -21,11 +21,11 @@ const content: Record<string, { title: string; overline: string; description: st
   '/molecular': { title: 'Molecular Intelligence', overline: 'GENES · PROTEINS · ANNOTATIONS', description: 'Resolve human gene and protein records by stable identifier and follow them into interactions and structures.' },
   '/structural': { title: 'Structural Lab', overline: '3D STRUCTURE WORKSPACE', description: 'Retrieve experimental coordinates from RCSB PDB or predicted models from AlphaFold DB.' },
   '/interactions': { title: 'Interaction Intelligence', overline: 'RELATIONSHIPS · EVIDENCE', description: 'Explore source-returned STRING physical-network associations and distinguish them from pathway participation.' },
-  '/environment': { title: 'Environmental Intelligence', overline: 'CHEMICAL IDENTIFIERS · LITERATURE · EXPOSURE CONTEXT', description: 'Retrieve chemical records and environmental-health literature while distinguishing hazard, measured exposure, biological mechanism and causality.' },
-  '/compounds': { title: 'Compound Intelligence', overline: 'PUBCHEM · CHEMBL · ASSAY RECORDS', description: 'Resolve compound identifiers and inspect assay-level target records with source provenance and measurement context.' },
+  '/environment': { title: 'Environmental Intelligence', overline: 'CHEMICAL IDENTIFIERS · LITERATURE · EXPOSURE CONTEXT', description: 'Retrieve chemical records and environmental-health literature while distinguishing hazard, measured exposure, biological mechanism and causality. This is not a biomonitoring database.' },
+  '/compounds': { title: 'Compound Intelligence', overline: 'PUBCHEM · CHEMBL · ASSAY RECORDS', description: 'Resolve compound identifiers and inspect assay-level target records with source provenance and measurement context. Chemical identity, assay activity, exposure and clinical effect remain distinct.' },
   '/pathways': { title: 'Pathway Explorer', overline: 'CURATED BIOLOGICAL PROCESS', description: 'Retrieve the Reactome pathway record, participants, event hierarchy, and linked publications.' },
-  '/agent': { title: 'Research Agent', overline: 'EVIDENCE-GROUNDED TOOL ORCHESTRATION', description: 'Run live MONDO, NCBI Gene and PubMed searches from a research question and inspect the cited source records.' },
-  '/evidence': { title: 'Evidence & Reports', overline: 'PROVENANCE · CITATIONS · EXPORT', description: 'Build a dated evidence bundle with linked source records and export it as Markdown or JSON.' },
+  '/agent': { title: 'Research Agent', overline: 'EVIDENCE-GROUNDED TOOL ORCHESTRATION', description: 'Run live MONDO, NCBI Gene and PubMed lookups from a research question and inspect the cited source records. Deterministic source orchestration, not a generative model; no uncited claims are produced.' },
+  '/evidence': { title: 'Evidence & Reports', overline: 'PROVENANCE · CITATIONS · EXPORT', description: 'Build a dated evidence bundle with linked source records and export it as Markdown or JSON. A retrieval snapshot, not a systematic review or causal assessment.' },
 }
 
 function DiseaseAnnotations() {
