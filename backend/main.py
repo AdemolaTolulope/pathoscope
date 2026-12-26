@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import asyncio
+import time
 import os
 import re
 from urllib.parse import quote
@@ -40,7 +41,10 @@ app = FastAPI(title="PATHOSCOPE Scientific Source Gateway", version="0.3.0", lif
 # instead of a failed panel that a reader could mistake for "nothing found".
 RETRYABLE_STATUS = {429, 500, 502, 503, 504}
 RETRY_ATTEMPTS = 3
-RETRY_BACKOFF_SECONDS = 0.4
+RETRY_BACKOFF_SECONDS = 0.5
+# Hard ceiling for one upstream source call (all attempts included). A source that
+# cannot answer inside this budget is reported as failed, never as an empty result.
+SOURCE_BUDGET_SECONDS = 25.0
 
 
 async def get_json(request: Request, url: str, *, params: dict[str, Any] | None = None, body: Any = None, ttl: int | None = None) -> Any:
@@ -54,13 +58,19 @@ async def get_json(request: Request, url: str, *, params: dict[str, Any] | None 
     if api_key and "ncbi.nlm.nih.gov" in url:
         call_params = {**(params or {}), "api_key": api_key}
     client: httpx.AsyncClient = request.app.state.http
+    host = url.split("/")[2] if "//" in url else url
+    deadline = time.monotonic() + SOURCE_BUDGET_SECONDS
     last_status: int | None = None
     for attempt in range(RETRY_ATTEMPTS):
+        remaining = deadline - time.monotonic()
+        if remaining <= 0.5:
+            break
         try:
             if body is not None:
-                response = await client.post(url, params=call_params, json=body)
+                call = client.post(url, params=call_params, json=body)
             else:
-                response = await client.get(url, params=call_params)
+                call = client.get(url, params=call_params)
+            response = await asyncio.wait_for(call, timeout=remaining)
             last_status = response.status_code
             if response.status_code in RETRYABLE_STATUS and attempt < RETRY_ATTEMPTS - 1:
                 await asyncio.sleep(RETRY_BACKOFF_SECONDS * (2 ** attempt))
@@ -69,14 +79,22 @@ async def get_json(request: Request, url: str, *, params: dict[str, Any] | None 
             data = response.json()
             await request.app.state.cache.set(key, data, ttl)
             return data
+        except (asyncio.TimeoutError, TimeoutError) as exc:
+            # Retrying a source that is already out of time only makes the page hang longer.
+            raise HTTPException(status_code=502, detail=f"Source {host} did not respond within {SOURCE_BUDGET_SECONDS:g} s") from exc
         except httpx.HTTPStatusError as exc:
-            raise HTTPException(status_code=502, detail=f"Upstream source returned HTTP {exc.response.status_code}: {url.split('/')[2]}") from exc
-        except (httpx.RequestError, ValueError) as exc:
-            if attempt < RETRY_ATTEMPTS - 1 and not isinstance(exc, ValueError):
+            raise HTTPException(status_code=502, detail=f"Upstream source returned HTTP {exc.response.status_code}: {host}") from exc
+        except (httpx.ConnectError, httpx.ConnectTimeout, httpx.PoolTimeout, httpx.RemoteProtocolError) as exc:
+            if attempt < RETRY_ATTEMPTS - 1:
                 await asyncio.sleep(RETRY_BACKOFF_SECONDS * (2 ** attempt))
                 continue
+            raise HTTPException(status_code=503, detail=f"Could not reach source {host}: {type(exc).__name__}") from exc
+        except (httpx.RequestError, ValueError) as exc:
             raise HTTPException(status_code=503, detail=f"Source request failed: {type(exc).__name__}") from exc
-    raise HTTPException(status_code=502, detail=f"Upstream source returned HTTP {last_status}: {url.split('/')[2]}")
+    if last_status is not None:
+        raise HTTPException(status_code=502, detail=f"Upstream source returned HTTP {last_status}: {host}")
+    raise HTTPException(status_code=504, detail=f"Source {host} exceeded the {SOURCE_BUDGET_SECONDS:g} s retrieval budget")
+
 
 async def get_bytes(request: Request, url: str) -> bytes:
     cached = await request.app.state.file_cache.get(url)
