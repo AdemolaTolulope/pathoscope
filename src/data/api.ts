@@ -21,12 +21,32 @@ export interface GeneRecord { gene_id: string; symbol: string; description: stri
 export interface Publication { pmid: string; title: string; journal?: string; year: string; authors: string[]; doi?: string; url: string; source: SourceRef }
 export interface DgiResult { engine: string; status: string; gap_claim: boolean; question: string | null; working_hypothesis: string | null; why_identified: string; supporting_evidence: { statement: string; relationship: string; combined_score?: number; channels?: {name:string;score:number}[]; source: SourceRef }[]; missing_or_conflicting_evidence: string[]; limitations: string[]; follow_up: string[]; sources_checked: Record<string, string | boolean>; generated_at: string }
 
+// A gateway call must always end: either with data or with a stated failure.
+// Without this deadline a slow upstream leaves the interface spinning forever,
+// which reads to the user as a broken page rather than a failed source.
+export const REQUEST_DEADLINE_MS = 60000
+
 export async function apiGet<T>(path: string, signal?: AbortSignal): Promise<T> {
-  const response = await fetch(path, { headers: { Accept: 'application/json' }, signal })
-  if (!response.ok) {
-    let detail = `${response.status} ${response.statusText}`
-    try { const body = await response.json() as { detail?: string }; if (body.detail) detail = body.detail } catch { /* plain error response */ }
-    throw new Error(detail)
+  const controller = new AbortController()
+  let timedOut = false
+  const timer = setTimeout(() => { timedOut = true; controller.abort() }, REQUEST_DEADLINE_MS)
+  const relayAbort = () => controller.abort()
+  signal?.addEventListener('abort', relayAbort)
+  try {
+    const response = await fetch(path, { headers: { Accept: 'application/json' }, signal: controller.signal })
+    if (!response.ok) {
+      let detail = `${response.status} ${response.statusText}`
+      try { const body = await response.json() as { detail?: string }; if (body.detail) detail = body.detail } catch { /* plain error response */ }
+      throw new Error(detail)
+    }
+    return await response.json() as T
+  } catch (error) {
+    if (timedOut) {
+      throw new Error(`Source did not answer within ${REQUEST_DEADLINE_MS / 1000} s. The gateway reports this as a failed retrieval, not as an empty result — retry once.`)
+    }
+    throw error
+  } finally {
+    clearTimeout(timer)
+    signal?.removeEventListener('abort', relayAbort)
   }
-  return response.json() as Promise<T>
 }

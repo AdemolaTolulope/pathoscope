@@ -47,9 +47,9 @@ def _request(client):
 
 @pytest.fixture(autouse=True)
 def _no_backoff(monkeypatch):
-    async def instant(_delay):
-        return None
-    monkeypatch.setattr(gateway.asyncio, "sleep", instant)
+    # Zero the backoff only; asyncio.sleep itself must stay real so that a
+    # hanging-source test actually hangs.
+    monkeypatch.setattr(gateway, "RETRY_BACKOFF_SECONDS", 0.0)
 
 
 def test_get_json_retries_transient_upstream_failure():
@@ -80,3 +80,36 @@ def test_get_json_passes_ncbi_api_key_when_configured(monkeypatch):
                                  "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi",
                                  params={"db": "pubmed"}))
     assert seen.get("api_key") == "key-from-env"
+
+
+def test_get_json_stops_at_the_source_budget(monkeypatch):
+    """A hanging source must fail fast and visibly, not freeze the interface."""
+    monkeypatch.setattr(gateway, "SOURCE_BUDGET_SECONDS", 1.2)
+
+    class _Hanging(_Client):
+        async def get(self, url, params=None):
+            self.calls += 1
+            await asyncio.sleep(5)
+
+    client = _Hanging([])
+    with pytest.raises(HTTPException) as exc:
+        asyncio.run(gateway.get_json(_request(client), "https://www.ebi.ac.uk/chembl/api/data/molecule/search.json"))
+    assert exc.value.status_code == 502
+    assert "did not respond" in exc.value.detail
+    assert client.calls == 1
+
+
+def test_get_json_does_not_retry_a_read_timeout(monkeypatch):
+    """Retrying a slow source only makes the user wait longer."""
+    request = httpx.Request("GET", "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/aspirin/cids/JSON")
+
+    class _Slow(_Client):
+        async def get(self, url, params=None):
+            self.calls += 1
+            raise httpx.ReadTimeout("slow", request=request)
+
+    client = _Slow([])
+    with pytest.raises(HTTPException) as exc:
+        asyncio.run(gateway.get_json(_request(client), str(request.url)))
+    assert exc.value.status_code == 503
+    assert client.calls == 1
