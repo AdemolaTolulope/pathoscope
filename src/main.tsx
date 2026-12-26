@@ -5,6 +5,7 @@ import { AppProvider } from './context/AppContext'
 import { InvestigationProvider } from './context/InvestigationContext'
 import App from './App'
 import './index.css'
+import './styles/workbenches.css'
 import '@fontsource-variable/space-grotesk'
 import './components/interaction/interaction.css'
 
