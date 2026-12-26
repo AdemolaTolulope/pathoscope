@@ -7,6 +7,9 @@ WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci --no-audit --no-fund
 COPY . .
+# Render exposes the commit; forward it so the bundle can stamp itself.
+ARG RENDER_GIT_COMMIT=""
+ENV RENDER_GIT_COMMIT=$RENDER_GIT_COMMIT
 RUN npm run build
 
 FROM python:3.12-slim AS runtime

@@ -438,4 +438,6 @@ if DIST_DIR.is_dir():
         # receive HTML where they expect an image and show a broken icon.
         if Path(spa_path).suffix:
             raise HTTPException(404, "Static asset not found")
-        return FileResponse(DIST_DIR / "index.html")
+        # The shell must be revalidated on every load: it names the hashed bundle,
+        # so a cached shell silently pins a browser to an outdated UI.
+        return FileResponse(DIST_DIR / "index.html", headers={"Cache-Control": "no-cache, must-revalidate"})
